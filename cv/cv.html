@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CV of Deepak Kumar Sah</title>
+    <!-- To update the CV: edit this file, open it in Chrome, print to PDF (A4, no margins, no headers)
+         and save it as public/Deepak-Kumar-Sah-CV.pdf -->
+    <style>
+      @font-face {
+        font-family: 'Mona Sans';
+        src: url('../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2');
+        font-weight: 200 900;
+        font-stretch: 75% 125%;
+      }
+      @font-face {
+        font-family: 'Mona Sans';
+        src: url('../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-ext-wdth-normal.woff2');
+        font-weight: 200 900;
+        font-stretch: 75% 125%;
+        unicode-range: U+0100-02BA;
+      }
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font: 10.8pt/1.38 'Mona Sans', 'Segoe UI', sans-serif; font-stretch: 94%; color: #263042; padding: 14mm 16mm; width: 210mm; }
+      h1 { font-size: 25pt; line-height: 1; font-weight: 650; font-stretch: 120%; letter-spacing: -0.02em; color: #0b1220; }
+      .role { margin-top: 2mm; font-size: 12.5pt; color: #0b1220; }
+      .links { margin-top: 1.4mm; display: flex; gap: 5mm; }
+      a { color: #1d4f9c; text-decoration: none; }
+      h2 { margin: 4mm 0 1.3mm; padding-top: 1.7mm; border-top: 1px solid #c9d2df; font-size: 12pt; font-weight: 650; font-stretch: 112%; color: #0b1220; }
+      .item { margin-bottom: 1.6mm; break-inside: avoid; }
+      .top { display: flex; justify-content: space-between; gap: 6mm; }
+      strong { color: #0b1220; font-weight: 640; }
+      .top span:last-child { white-space: nowrap; color: #4a566b; }
+      ul { padding-left: 4mm; }
+      li::marker { color: #8a97ab; }
+      table { border-collapse: collapse; }
+      th { text-align: left; font-weight: 620; color: #0b1220; padding-right: 6mm; vertical-align: top; white-space: nowrap; }
+      td { padding-bottom: 0.5mm; }
+    </style>
+  </head>
+  <body>
+    <h1>Deepak Kumar Sah</h1>
+    <p class="role">Data analysis, forecasting and web development</p>
+    <p class="links">
+      <span>Prague, Czech Republic</span>
+      <a href="https://www.linkedin.com/in/deepak-kumar-sah-780311258/">linkedin.com/in/deepak-kumar-sah-780311258</a>
+      <a href="https://github.com/Deepaksah07">github.com/Deepaksah07</a>
+    </p>
+
+    <h2>Profile</h2>
+    <p>Master’s student in Information Systems Management at VŠE Prague. I build forecasting tools, dashboards and websites, and check results against a simple baseline. Looking for a data analyst or IT internship, or a part-time role, in Prague.</p>
+
+    <h2>Employment</h2>
+    <div class="item">
+      <p class="top"><span><strong>Freelance front-end developer</strong>, ARDORE The Agency, France (remote)</span><span>Feb to Mar 2026</span></p>
+      <ul>
+        <li>Designed and built the marketing agency’s website in React, TypeScript and Vite</li>
+        <li>Connected Supabase for the data behind it, with TanStack Query for caching</li>
+        <li>Made the interface responsive and accessible, and deployed it on Vercel</li>
+      </ul>
+    </div>
+
+    <h2>Projects</h2>
+    <div class="item">
+      <p><strong>ForecastIQ</strong>, personal (<a href="https://deepaksah07-forecastiq.hf.space">live app</a>, <a href="https://github.com/Deepaksah07/forecastiq">code</a>). Web app that forecasts any CSV time series with four models and tests them on held-out data. On airline passengers the blend missed by 13.6% on average, the baseline by 23.1%. Python, FastAPI, Prophet, XGBoost, TensorFlow, Docker.</p>
+    </div>
+    <div class="item">
+      <p><strong>S&amp;P 500 pipeline</strong>, personal (<a href="https://deepaksah07-sp500-forecasting.static.hf.space/index.html">results</a>, <a href="https://github.com/Deepaksah07/sp500-forecasting-pipeline">code</a>). From raw prices to a prediction API with ARIMA and LightGBM. Finding: no model clearly beats repeating yesterday’s price.</p>
+    </div>
+    <div class="item">
+      <p><strong>Taxing what you can see</strong>, university, team of three. How four cities register and tax short-term rentals, with Python and Tableau. I wrote the discussion section.</p>
+    </div>
+    <div class="item">
+      <p><strong>Korniza Online</strong>, independent (<a href="https://kornizaonline.com">kornizaonline.com</a>). Shop for picture frames and gifts, with a custom WordPress plugin in React and PHP.</p>
+    </div>
+    <div class="item">
+      <p><strong>UniNudge</strong>, university, team of five. Budgeting app concept for students, based on 15 interviews, with a prototype.</p>
+    </div>
+
+    <h2>Education</h2>
+    <div class="item">
+      <p class="top"><span><strong>MSc Information Systems Management</strong>, VŠE Prague</span><span>Sep 2025 to 2027 (expected)</span></p>
+      <p>Average grade 1.61 (1 is best), 108 of 120 credits. Thesis in progress on AI coding agents.</p>
+    </div>
+    <div class="item">
+      <p class="top"><span><strong>Bachelor of Computer Applications</strong>, Netaji Subhas University, India</span><span>Aug 2022 to Jul 2025</span></p>
+      <p>First Class with Distinction</p>
+    </div>
+
+    <h2>Certificates</h2>
+    <p>SAP Business Data Cloud introduction (April 2026), ADOIT Fundamentals (January 2026), Deloitte Data Analytics Job Simulation on Forage (December 2026), Great Learning Data Analysis Projects (January 2025), Salesforce Certified AI Associate</p>
+
+    <h2>Skills and languages</h2>
+    <table>
+      <tr><th>Data</th><td>Python, pandas, SQL, Excel, Power BI, Tableau, time-series forecasting</td></tr>
+      <tr><th>Software</th><td>React, TypeScript, Tailwind CSS, FastAPI, Supabase, WordPress, Docker</td></tr>
+      <tr><th>Process</th><td>ArchiMate, BPMN, COSO, product discovery</td></tr>
+      <tr><th>Languages</th><td>English (professional), Hindi (native), Czech (beginner)</td></tr>
+    </table>
+  </body>
+</html>
