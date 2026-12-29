@@ -26,7 +26,7 @@ Every push to `main` publishes the site through GitHub Actions. `npm run build` 
 | Skills and the work that shows them | `src/data/skills.ts` |
 | Contact email | `.env.local`, see below |
 | Site address for search engines and link previews | `.env` |
-| CV | Edit `cv/cv.html`, print it to PDF in Chrome, save it as `public/Deepak-Kumar-Sah-CV.pdf` |
+| CV | Edit `cv/cv.html`, then run `npm run cv` (needs Chrome). The live site prints it again by itself |
 
 **Contact email.** Create a file called `.env.local` with one line, then build again:
 
@@ -34,7 +34,7 @@ Every push to `main` publishes the site through GitHub Actions. `npm run build` 
 VITE_CONTACT_EMAIL=you@example.com
 ```
 
-Without it, the contact section offers LinkedIn instead of email. The address becomes visible to everyone who opens the site.
+The contact section and the CV both use it. Without it, the contact section offers LinkedIn instead of email. The address becomes visible to everyone who opens the site.
 
 For the live site, add a repository variable called `CONTACT_EMAIL` on GitHub, under Settings, Secrets and variables, Actions, Variables. Then run the “Publish the site” workflow again.
 

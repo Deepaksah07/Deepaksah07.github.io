@@ -17,6 +17,10 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      # Shown in the contact section and on the CV. Set CONTACT_EMAIL under
+      # Settings > Secrets and variables > Actions > Variables.
+      VITE_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -27,10 +31,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run cv
       - run: npm run build
-        env:
-          # Optional: set CONTACT_EMAIL under Settings > Secrets and variables > Actions > Variables.
-          VITE_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

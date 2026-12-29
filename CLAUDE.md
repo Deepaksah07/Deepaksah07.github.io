@@ -5,13 +5,14 @@ React 19, TypeScript, Vite, Tailwind CSS 4, Three.js with React Three Fiber, GSA
 ## Commands
 
 - `npm run dev` starts the site, `npm run build` type-checks, builds and pre-renders it.
+- `npm run cv` prints `cv/cv.html` to the PDF in `public`. It must stay one page.
 
 ## Rules for content
 
 - Only verified facts. No invented results, dates, logos, quotes or portraits.
 - Say plainly whether work was personal, paid or done at university, and how big the team was.
 - Jobs, dates and contact details come from `src/data/profile.ts`. Do not add any that the owner has not listed there. No phone number.
-- The contact email comes from `VITE_CONTACT_EMAIL` in `.env.local`, never from the source.
+- The contact email comes from `VITE_CONTACT_EMAIL`, never from the source. Locally that is `.env.local`, on GitHub the `CONTACT_EMAIL` variable.
 - Plain, short sentences. No all-caps labels, numbered section markers or arrows on links.
 
 ## Rules for code
