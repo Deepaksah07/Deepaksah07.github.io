@@ -28,11 +28,11 @@ function Leak() {
               className="grid aspect-square place-items-center rounded-xl border text-center text-[0.8rem] transition-all duration-500 ease-swift sm:text-[0.94rem]"
               style={{
                 borderColor: target ? 'var(--color-c2)' : 'var(--color-line)',
-                background: inside ? `color-mix(in srgb, var(--color-${target ? 'c2' : 'c1'}) 34%, #0c1320)` : '#0c1320',
+                background: inside ? `color-mix(in srgb, var(--color-${target ? 'c2' : 'c1'}) 34%, var(--color-panel))` : 'var(--color-panel)',
                 transform: inside ? 'translateY(-6px)' : 'none',
               }}
             >
-              <span className={inside || target ? 'text-ink' : ''}>{target ? 'Day to predict' : DAYS[i % 5]}</span>
+              <span className={`${inside || target ? 'text-ink' : ''} ${target ? 'leading-tight max-sm:text-[0.66rem]' : ''}`}>{target ? 'Day to predict' : DAYS[i % 5]}</span>
             </div>
           )
         })}

@@ -58,7 +58,7 @@ export function TimeChart({ dates, series, band, shadeFrom, shadeLabel, formatDa
         </clipPath>
         {shadeFrom !== undefined && (
           <>
-            <rect x={x(shadeFrom)} y={pad.top} width={x(n - 1) - x(shadeFrom)} height={height - pad.top - pad.bottom} fill="rgb(160 190 230 / .07)" />
+            <rect x={x(shadeFrom)} y={pad.top} width={x(n - 1) - x(shadeFrom)} height={height - pad.top - pad.bottom} fill="rgb(196 214 240 / .07)" />
             {shadeLabel && (
               <text x={x(n - 1) - 6} y={pad.top + 16} textAnchor="end" className="fill-body text-[13px]">{shadeLabel}</text>
             )}
@@ -66,7 +66,7 @@ export function TimeChart({ dates, series, band, shadeFrom, shadeLabel, formatDa
         )}
         {ticks(min, max).map((v) => (
           <g key={v}>
-            <line x1={pad.left} x2={width - pad.right} y1={y(v)} y2={y(v)} stroke="rgb(160 190 230 / .12)" />
+            <line x1={pad.left} x2={width - pad.right} y1={y(v)} y2={y(v)} stroke="rgb(196 214 240 / .14)" />
             <text x={pad.left - 8} y={y(v) + 4} textAnchor="end" className="fill-muted text-[12.5px]">{number(v)}</text>
           </g>
         ))}
@@ -81,9 +81,9 @@ export function TimeChart({ dates, series, band, shadeFrom, shadeLabel, formatDa
         </g>
         {at !== null && (
           <g>
-            <line x1={x(at)} x2={x(at)} y1={pad.top} y2={height - pad.bottom} stroke="rgb(200 220 250 / .5)" />
+            <line x1={x(at)} x2={x(at)} y1={pad.top} y2={height - pad.bottom} stroke="rgb(214 228 250 / .6)" />
             {rows.map((r) => (
-              <circle key={r.name} cx={x(at)} cy={y(r.value)} r={4.5} fill={r.color} stroke="#0c1320" strokeWidth={2} />
+              <circle key={r.name} cx={x(at)} cy={y(r.value)} r={4.5} fill={r.color} stroke="var(--color-panel)" strokeWidth={2} />
             ))}
           </g>
         )}

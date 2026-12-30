@@ -14,11 +14,13 @@ const scenery = /* glsl */ `
     vec2 uv = gl_FragCoord.xy / uView;
     vec2 d = (uv - uCentre) * vec2(uView.x / uView.y, 1.);
     float r = dot(d, d);
-    vec3 dusk = mix(uCool, vec3(.36, .16, .24), uHeat);
-    vec3 lamp = mix(uCool, uWarm, uHeat);
-    float around = length(d) / uRadius - 1.12;
-    vec3 c = uFog + uGlow * mix(dusk * .045 * exp(-r * 2.1) + lamp * .03 * exp(-r * 9.), dusk * .03 * exp(-r * 1.6) + lamp * .05 * exp(-around * around * 9.), uRing);
-    return c * (1. - .4 * smoothstep(.4, 1.1, length((uv - .5) * vec2(1.1, 1.))));
+    vec3 dusk = mix(uCool, vec3(.34, .23, .26), uHeat);
+    vec3 lamp = mix(uCool, mix(uWarm, vec3(1.), .1), uHeat);
+    // The ring glows like an eclipse: a bright edge that fades quickly inwards and slowly outwards.
+    float edge = length(d) / uRadius - 1.;
+    float rim = exp(-abs(edge) * (edge < 0. ? 15. : 5.5));
+    vec3 c = uFog + uGlow * mix(dusk * .045 * exp(-r * 2.1) + lamp * .03 * exp(-r * 9.), dusk * .02 * exp(-r * 1.6) + mix(lamp, vec3(1., .66, .34), rim) * .14 * rim, uRing);
+    return c * (1. - .2 * smoothstep(.4, 1.1, length((uv - .5) * vec2(1.1, 1.))));
   }
 `
 
@@ -65,14 +67,16 @@ export const barFragment = /* glsl */ `
     float fresnel = pow(1. - max(dot(N, V), 0.), 4.);
     vec3 heat = tint(vLevel);
     float strength = .1 + 1.1 * pow(vLevel, 1.3);
-    // Dark metal: almost black by itself, shaped by what it reflects.
-    vec3 c = heat * .012 * (.5 + max(dot(N, normalize(vec3(.6, .75, .5))), 0.));
-    c += studio(reflect(-V, N)) * (.07 + .93 * fresnel) * (.15 + .85 * vH);
+    // Satin metal in the tone of the room: a little darker towards the floor, shaped by what it reflects.
+    // Where the light is low, behind text, the shapes get flatter as well.
+    vec3 back = backdrop();
+    float relief = .22 + .78 * min(uLight, 1.);
+    vec3 body = back * (1. - .38 * relief * (1. - smoothstep(0., .8, vH))) * (1. + .3 * relief * dot(N, normalize(vec3(.5, .8, .35))));
+    vec3 c = studio(reflect(-V, N)) * (.07 + .93 * fresnel) * (.15 + .85 * vH);
     // The price glows at the tip and runs down the bar.
     c += heat * strength * (pow(vH, 30.) * .8 + pow(vH, 4.) * .2);
     c += heat * vGlow * (.06 + .94 * vH * vH);
-    c = 1. - exp(-c * uLight * 1.7);
-    vec3 back = backdrop();
+    c = body + 1. - exp(-c * uLight * 1.7);
     float near = exp(-pow(distance(cameraPosition, vW) * .0245, 2.4));
     if (uMirror > .5) near *= uFade * .5 * exp(vW.y * .55);
     gl_FragColor = vec4(mix(back, c, near), 1.);

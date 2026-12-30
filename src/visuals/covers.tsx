@@ -25,12 +25,12 @@ function PriceLine() {
   return (
     <svg ref={ref} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[82%] w-full">
       <linearGradient id="fall" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stopColor="#4d8fe8" stopOpacity="0.32" />
-        <stop offset="1" stopColor="#4d8fe8" stopOpacity="0" />
+        <stop offset="0" stopColor="var(--color-c1)" stopOpacity="0.32" />
+        <stop offset="1" stopColor="var(--color-c1)" stopOpacity="0" />
       </linearGradient>
       <path d={`${toPath(points)}L${w} ${h}L0 ${h}Z`} fill="url(#fall)" opacity={seen ? 1 : 0} style={{ transition: 'opacity 1.6s 1s' }} />
-      <path d={toPath(points)} pathLength={1} fill="none" stroke="#a9cdfa" strokeWidth={2} vectorEffect="non-scaling-stroke" style={draw(0)} />
-      <path d={toPath(test)} pathLength={1} fill="none" stroke="#ffb876" strokeWidth={3} vectorEffect="non-scaling-stroke" style={draw(1.7)} />
+      <path d={toPath(points)} pathLength={1} fill="none" stroke="var(--color-ice)" strokeWidth={2} vectorEffect="non-scaling-stroke" style={draw(0)} />
+      <path d={toPath(test)} pathLength={1} fill="none" stroke="var(--color-ember)" strokeWidth={3} vectorEffect="non-scaling-stroke" style={draw(1.7)} />
     </svg>
   )
 }
@@ -64,7 +64,7 @@ function Registered() {
             <span>{city}</span>
             <span className="wide text-xl text-ink lg:text-3xl" style={{ '--wdth': 110 } as React.CSSProperties}>{Math.round(v)}%</span>
           </div>
-          <div className="mt-1 h-1.5 rounded-full bg-[rgb(160_190_230/0.14)]">
+          <div className="mt-1 h-1.5 rounded-full bg-[rgb(196_214_240/0.18)]">
             <div className="h-full rounded-full bg-c1 transition-[width] duration-[1400ms] ease-swift" style={{ width: seen ? `${v}%` : 0, transitionDelay: `${i * 120}ms` }} />
           </div>
         </div>
@@ -77,7 +77,7 @@ const covers: Record<string, ReactNode> = {
   forecastiq: (
     <div className="float-set absolute inset-0">
       <div className="absolute top-[13%] left-[7%] w-[88%] overflow-hidden rounded-xl shadow-2xl lg:left-[4%] lg:w-[112%]" style={{ '--tz': '20px' } as React.CSSProperties}>{img('forecastiq-dashboard', 1440, 900)}</div>
-      <div className="absolute right-[5%] -bottom-[26%] w-[23%] overflow-hidden rounded-2xl border-4 border-[#1b2536] shadow-2xl" style={{ '--tz': '110px' } as React.CSSProperties}>{img('forecastiq-phone', 560, 1212)}</div>
+      <div className="absolute right-[5%] -bottom-[26%] w-[23%] overflow-hidden rounded-2xl border-4 border-[#4a5870] shadow-2xl" style={{ '--tz': '110px' } as React.CSSProperties}>{img('forecastiq-phone', 560, 1212)}</div>
     </div>
   ),
   sp500: <PriceLine />,
@@ -92,7 +92,7 @@ const covers: Record<string, ReactNode> = {
   uninudge: (
     <div className="fan absolute inset-0">
       {['uninudge-score', 'uninudge-alert', 'uninudge-setup'].map((n) => (
-        <div key={n} className="overflow-hidden rounded-[1.1rem] border-[3px] border-[#1b2536] shadow-2xl">{img(n, 560, 1236)}</div>
+        <div key={n} className="overflow-hidden rounded-[1.1rem] border-[3px] border-[#4a5870] shadow-2xl">{img(n, 560, 1236)}</div>
       ))}
     </div>
   ),
@@ -107,7 +107,7 @@ const covers: Record<string, ReactNode> = {
       {example.map((block, b) => (
         <div key={b} className="space-y-1.5">
           {block.map((c) => (
-            <div key={c} className="cell grid aspect-square place-items-center rounded-md text-[0.8rem] font-medium text-ink" style={{ background: `color-mix(in srgb, ${conditions[c].color} 62%, #0c1320)` }}>
+            <div key={c} className="cell grid aspect-square place-items-center rounded-md text-[0.8rem] font-medium text-ink" style={{ background: `color-mix(in srgb, ${conditions[c].color} 52%, var(--color-panel))` }}>
               {conditions[c].id}
             </div>
           ))}

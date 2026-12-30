@@ -19,21 +19,23 @@
 
 @theme {
   --font-sans: 'Mona Sans', 'Segoe UI', system-ui, sans-serif;
-  --color-night: #060a12;
-  --color-panel: #0c1320;
-  --color-raised: #131c2c;
-  --color-line: rgb(160 190 230 / 0.15);
-  --color-ink: #f3f7fd;
-  --color-body: #c5d0df;
-  --color-muted: #93a3ba;
-  --color-ice: #a9cdfa;
-  --color-ember: #ffb876;
+  /* Slate, from the page to the lightest surface. The 3D scene uses `night` as its backdrop. */
+  --color-night: #2a3442;
+  --color-panel: #354152;
+  --color-raised: #424f64;
+  --color-line: rgb(196 214 240 / 0.17);
+  --color-ink: #f5f8fd;
+  --color-body: #cfd9e6;
+  --color-muted: #b3bfd0;
+  --color-ice: #b4d2f8;
+  --color-ember: #f6bf8b;
   /* Chart series, checked for colour-blind separation on the panel colour. */
-  --color-c1: #4d8fe8;
-  --color-c2: #d9822b;
-  --color-c3: #2fa587;
-  --color-c4: #b57be6;
-  --color-none: #46556d;
+  --color-c1: #5a97ec;
+  --color-c2: #db8833;
+  --color-c3: #36ac8d;
+  --color-c4: #b880e6;
+  --color-none: #8d9cb3;
+  --color-shadow: rgb(12 17 26 / 0.7);
   --color-accent: var(--accent);
   --ease-swift: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -41,7 +43,7 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --accent: #a9cdfa;
+    --accent: #b4d2f8;
   }
   html {
     background: var(--color-night);
@@ -54,11 +56,11 @@
     overflow-x: clip;
   }
   /* The accent warms up down the page, together with the light in the 3D scene. */
-  [data-scene='1'] { --accent: #b4d1f7; }
-  [data-scene='2'] { --accent: #c3d5f0; }
-  [data-scene='3'] { --accent: #dcd6e2; }
-  [data-scene='4'] { --accent: #f3cda8; }
-  [data-scene='5'] { --accent: #ffb876; }
+  [data-scene='1'] { --accent: #b9d3f5; }
+  [data-scene='2'] { --accent: #c7d7ee; }
+  [data-scene='3'] { --accent: #ddd8e0; }
+  [data-scene='4'] { --accent: #ecd0b2; }
+  [data-scene='5'] { --accent: #f6bf8b; }
   ::selection {
     background: var(--color-ice);
     color: var(--color-night);
@@ -115,7 +117,7 @@
   .scene-picture {
     position: absolute;
     inset: 0 0 auto;
-    background: var(--color-night) url('/img/scene.webp') center / cover no-repeat;
+    background: linear-gradient(transparent 72%, var(--color-night)), var(--color-night) url('/img/scene.webp') center / cover no-repeat;
   }
 
   /* ---- Type that unfolds: Mona Sans gets wider and heavier as a heading arrives ---- */
@@ -125,31 +127,32 @@
     font-weight: var(--wght, 620);
     letter-spacing: -0.025em;
   }
+  /* Section headings stay a step below the name in the opening. */
   .heading {
     @apply text-ink;
-    font-size: clamp(1.5rem, 8vw, 2.75rem);
-    line-height: 1.02;
+    font-size: min(clamp(1.5rem, 1.25rem + 2.6vw, 3.5rem), 8vw);
+    line-height: 1.06;
   }
   .heading .line,
   .name .line {
     display: block;
     white-space: nowrap;
   }
+  /* The full name stays on one line: it grows with the screen, but never past the width of its container. */
   .name {
-    font-size: clamp(2.4rem, 12.4vw, 4.2rem);
-    line-height: 0.94;
+    container-type: inline-size;
   }
-  @media (min-width: 48rem) {
-    .heading { font-size: clamp(2.75rem, 5.6vw, 4.75rem); }
-    .name { font-size: clamp(3.8rem, 7.9vw, 7.75rem); }
+  .name .line {
+    font-size: min(clamp(1.75rem, 1.35rem + 2.9vw, 3.75rem), 100cqi / 9.8);
+    line-height: 1.1;
   }
   /* The name starts narrow and thin, and opens up once the scripts are running. */
   .js:not(.on) .char { --wdth: 75; --wght: 200; }
   .name .char {
     display: inline-block;
-    font-stretch: calc(var(--wdth, 122) * 1%);
-    font-weight: var(--wght, 620);
-    letter-spacing: -0.03em;
+    font-stretch: calc(var(--wdth, 114) * 1%);
+    font-weight: var(--wght, 600);
+    letter-spacing: -0.025em;
     will-change: transform;
   }
   /* Quiet shade behind text that sits on the 3D scene. */
@@ -159,8 +162,40 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(58% 75% at 12% 48%, rgb(6 10 18 / 0.72), transparent);
+    background: radial-gradient(58% 75% at 12% 48%, color-mix(in srgb, var(--color-night) 72%, transparent), transparent);
   }
+  /* Upright screens have the note at the foot of the sculpture; on a phone held sideways the text reaches into it. */
+  @media (orientation: portrait) {
+    .shade::before {
+      background: linear-gradient(0deg, color-mix(in srgb, var(--color-night) 74%, transparent) 9%, transparent 33%);
+    }
+  }
+  @media (orientation: landscape) and (max-height: 30rem) {
+    .shade::before {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--color-night) 86%, transparent) 54%, transparent 84%);
+    }
+  }
+  /* The same for smaller text blocks: a patch of the page colour with soft edges, like thin fog in front of the bars.
+     Denser on narrow and upright screens, where the bars run right behind the text. */
+  .veil {
+    --fog: 34%;
+    position: relative;
+  }
+  @media (orientation: portrait), (max-width: 72rem) {
+    .veil { --fog: 70%; }
+  }
+  .veil::before {
+    content: '';
+    position: absolute;
+    inset: -2.5rem -4rem;
+    z-index: -1;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--color-night) var(--fog), transparent);
+    mask: linear-gradient(90deg, transparent, #000 6rem calc(100% - 6rem), transparent), linear-gradient(transparent, #000 3.5rem calc(100% - 3.5rem), transparent);
+    mask-composite: intersect;
+  }
+  /* Labels in a diagram that a line may cross. */
+  .clear-line { text-shadow: 0 0 1px var(--color-panel), 0 0 2px var(--color-panel), 0 0 3px var(--color-panel), 0 0 5px var(--color-panel); }
   .lead {
     @apply text-body;
     font-size: clamp(1.125rem, 1.45vw, 1.375rem);
@@ -179,13 +214,13 @@
   .btn-solid:hover { background: var(--accent); }
   .btn-line {
     @apply border text-ink;
-    border-color: rgb(190 210 240 / 0.32);
-    background: rgb(12 19 32 / 0.5);
+    border-color: rgb(206 221 244 / 0.36);
+    background: rgb(56 69 88 / 0.66);
   }
-  .btn-line:hover { border-color: var(--accent); background: rgb(24 35 55 / 0.7); }
+  .btn-line:hover { border-color: var(--accent); background: rgb(76 92 118 / 0.7); }
   .chip {
     @apply rounded-full border border-line px-3 py-1 text-sm text-body;
-    background: rgb(12 19 32 / 0.55);
+    background: rgb(58 71 92 / 0.5);
   }
   .link {
     @apply text-ink underline decoration-1 underline-offset-4;
@@ -196,28 +231,28 @@
 
   /* ---- Surfaces ---- */
   .glass {
-    background: linear-gradient(160deg, rgb(28 40 62 / 0.62), rgb(9 14 25 / 0.72));
-    backdrop-filter: blur(18px) saturate(1.3);
-    border: 1px solid rgb(170 200 240 / 0.16);
-    box-shadow: inset 0 1px 0 rgb(220 235 255 / 0.12), 0 30px 80px -30px rgb(0 0 0 / 0.8);
+    background: linear-gradient(160deg, rgb(90 108 136 / 0.52), rgb(50 61 78 / 0.7));
+    backdrop-filter: blur(18px) saturate(1.2);
+    border: 1px solid rgb(206 221 244 / 0.2);
+    box-shadow: inset 0 1px 0 rgb(230 240 255 / 0.16), 0 26px 64px -28px var(--color-shadow);
   }
   .plate {
-    background: linear-gradient(165deg, #142034 0%, #0c1320 46%, #0a101b 100%);
-    border: 1px solid rgb(170 200 240 / 0.13);
-    box-shadow: inset 0 1px 0 rgb(220 235 255 / 0.1), 0 40px 90px -40px rgb(0 0 0 / 0.95);
+    background: linear-gradient(165deg, #404d61 0%, #364253 46%, #303b4b 100%);
+    border: 1px solid rgb(206 221 244 / 0.15);
+    box-shadow: inset 0 1px 0 rgb(230 240 255 / 0.12), 0 36px 72px -40px var(--color-shadow);
   }
 
   /* Portrait frame: a lit metal edge around a dark plate. */
   .frame {
-    background: linear-gradient(150deg, #f3f7fd 0%, #6d86ad 16%, #1b2740 42%, #1a2235 62%, #b98a5c 88%, #ffd9ae 100%);
-    box-shadow: 0 50px 90px -40px #000, 0 0 90px -30px rgb(150 190 250 / 0.4);
+    background: linear-gradient(150deg, #f5f8fd 0%, #93a8c8 16%, #4b5a72 42%, #475469 62%, #c49f77 88%, #ffe0bd 100%);
+    box-shadow: 0 44px 80px -40px var(--color-shadow), 0 0 90px -30px rgb(176 208 248 / 0.35);
   }
   .portrait-empty {
     background:
-      radial-gradient(70% 55% at 78% 12%, rgb(190 215 250 / 0.26), transparent 70%),
-      radial-gradient(80% 50% at 15% 100%, rgb(255 184 118 / 0.2), transparent 70%),
-      repeating-linear-gradient(90deg, rgb(170 200 240 / 0.07) 0 1px, transparent 1px 12px),
-      #0b1220;
+      radial-gradient(70% 55% at 78% 12%, rgb(200 221 250 / 0.28), transparent 70%),
+      radial-gradient(80% 50% at 15% 100%, rgb(246 187 132 / 0.24), transparent 70%),
+      repeating-linear-gradient(90deg, rgb(206 221 244 / 0.07) 0 1px, transparent 1px 12px),
+      var(--color-panel);
   }
 
   /* ---- Tilt: a surface that turns towards the pointer and catches the light ---- */
@@ -234,7 +269,7 @@
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    background: radial-gradient(38rem circle at var(--gx, 50%) var(--gy, 0%), rgb(210 228 255 / 0.13), transparent 60%);
+    background: radial-gradient(38rem circle at var(--gx, 50%) var(--gy, 0%), rgb(225 236 255 / 0.13), transparent 60%);
     opacity: 0;
     transition: opacity 0.5s;
   }
@@ -242,7 +277,7 @@
 
   /* ---- Dialogs ---- */
   dialog::backdrop {
-    background: rgb(3 5 10 / 0.78);
+    background: rgb(17 22 31 / 0.74);
   }
   dialog, dialog::backdrop {
     opacity: 0;
@@ -274,7 +309,7 @@
     scroll-behavior: auto !important;
   }
   .sheet, .tilt > * { transform: none !important; }
-  .name .char { --wdth: 122 !important; --wght: 620 !important; }
+  .name .char { --wdth: 114 !important; --wght: 600 !important; }
 }
 
 /* Charts draw themselves from left to right. */
@@ -303,12 +338,12 @@
 .slider::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 4px;
-  background: rgb(160 190 230 / 0.28);
+  background: rgb(196 214 240 / 0.3);
 }
 .slider::-moz-range-track {
   height: 4px;
   border-radius: 4px;
-  background: rgb(160 190 230 / 0.28);
+  background: rgb(196 214 240 / 0.3);
 }
 .slider::-webkit-slider-thumb {
   appearance: none;
@@ -317,7 +352,7 @@
   margin-top: -9px;
   border-radius: 50%;
   background: var(--color-ink);
-  box-shadow: 0 0 0 5px rgb(243 247 253 / 0.14);
+  box-shadow: 0 0 0 5px rgb(245 248 253 / 0.16);
 }
 .slider::-moz-range-thumb {
   width: 22px;
@@ -325,7 +360,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--color-ink);
-  box-shadow: 0 0 0 5px rgb(243 247 253 / 0.14);
+  box-shadow: 0 0 0 5px rgb(245 248 253 / 0.16);
 }
 
 /* Content that replaces other content after a choice. */
@@ -346,31 +381,29 @@
   width: 100%;
   margin-top: -0.6rem;
   padding: 1.35rem 1.25rem;
-  border: 1px solid rgb(170 200 240 / 0.2);
+  border: 1px solid rgb(206 221 244 / 0.24);
   border-radius: 1.1rem;
   text-align: center;
   color: var(--color-body);
-  background: linear-gradient(170deg, #1a2740, #0e1626);
-  box-shadow: 0 9px 0 -1px #0a1120, 0 26px 40px -16px rgb(0 0 0 / 0.8);
+  background: linear-gradient(170deg, #506079, #404d62);
+  box-shadow: 0 9px 0 -1px #2a3442, 0 26px 40px -16px var(--color-shadow);
   transform: rotateX(48deg) translateZ(calc((4 - var(--i)) * 3px));
   transition: transform 0.6s var(--ease-swift), color 0.3s, border-color 0.3s, background-color 0.3s;
 }
 .layer:hover {
   color: var(--color-ink);
-  border-color: rgb(170 200 240 / 0.5);
+  border-color: rgb(206 221 244 / 0.55);
 }
 .layer[aria-pressed='true'] {
   color: var(--color-ink);
   border-color: var(--color-ember);
-  background: linear-gradient(170deg, #4a3524, #1f1a1c);
+  background: linear-gradient(170deg, #735942, #51464a);
   transform: rotateX(34deg) translateZ(46px);
 }
 
 /* ---- Project cards ---- */
 .cover {
-  background:
-    radial-gradient(90% 80% at 80% 0%, rgb(120 160 220 / 0.2), transparent 65%),
-    linear-gradient(180deg, #131d2f, #0b1220);
+  background: radial-gradient(90% 80% at 80% 0%, rgb(166 196 238 / 0.2), transparent 65%);
 }
 .float-set {
   perspective: 1500px;
@@ -430,7 +463,7 @@
   top: 100%;
   width: 2px;
   height: 0.75rem;
-  background: rgb(169 205 250 / 0.5);
+  background: rgb(176 208 248 / 0.5);
 }
 @media (min-width: 48rem) {
   .flow-steps > li:not(:last-child)::after {
@@ -438,7 +471,7 @@
     top: 50%;
     width: 2.25rem;
     height: 2px;
-    background: linear-gradient(90deg, transparent, var(--color-ember), transparent) -2.25rem 0 / 2.25rem 2px no-repeat, rgb(169 205 250 / 0.4);
+    background: linear-gradient(90deg, transparent, var(--color-ember), transparent) -2.25rem 0 / 2.25rem 2px no-repeat, rgb(176 208 248 / 0.4);
     animation: pass 3.6s calc(var(--i) * 0.42s) linear infinite;
   }
 }

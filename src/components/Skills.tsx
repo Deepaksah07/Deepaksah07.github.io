@@ -71,7 +71,7 @@ export function Skills() {
                   pathLength={1}
                   fill="none"
                   strokeWidth={focus && hit(l.skill, l.proof) ? 1.8 : 1.1}
-                  stroke={focus && hit(l.skill, l.proof) ? '#ffb876' : '#a9cdfa'}
+                  stroke={focus && hit(l.skill, l.proof) ? 'var(--color-ember)' : 'var(--color-ice)'}
                   strokeDasharray="1 1"
                   strokeDashoffset={seen ? 0 : 1}
                   opacity={focus ? (hit(l.skill, l.proof) ? 1 : 0.07) : 0.36}
@@ -83,7 +83,7 @@ export function Skills() {
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-1 lg:gap-7">
               {skillGroups.map((group) => (
                 <div key={group.name}>
-                  <h3 className="mb-2 text-[0.94rem] font-medium text-muted">{group.name}</h3>
+                  <h3 className="mb-2 text-[0.94rem] font-medium text-body">{group.name}</h3>
                   <ul>
                     {group.skills.map((s) => (
                       <li key={s.name} className="border-t border-line py-2.5 lg:border-0 lg:py-0">

@@ -25,7 +25,7 @@ export function Certificates() {
                     </button>
                   </Tilt>
                 ) : null}
-                <div className={c.image ? 'mt-4' : 'plate flex flex-wrap items-baseline justify-between gap-x-10 gap-y-1 rounded-2xl px-6 py-5'}>
+                <div className={c.image ? 'veil mt-4' : 'plate flex flex-wrap items-baseline justify-between gap-x-10 gap-y-1 rounded-2xl px-6 py-5'}>
                   <h3 className="leading-snug font-semibold">{c.title}</h3>
                   <p>{c.by}{c.date && `, ${c.date}`}</p>
                   {c.note && <p className="text-[0.94rem]">{c.note}</p>}

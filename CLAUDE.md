@@ -21,6 +21,9 @@ React 19, TypeScript, Vite, Tailwind CSS 4, Three.js with React Three Fiber, GSA
 - Components render on the server during the build, so do not read `window` while rendering. Use the hooks in `src/lib/hooks.ts`.
 - `src/lib/stage.ts` carries scroll and pointer values to the 3D scene without React updates. Keep it that way: the scene reads it every frame.
 - Every animation needs a calm version for `prefers-reduced-motion`.
+- The page colour is `night` in `src/index.css`. `uFog` in `src/scene/World.tsx` and `theme-color` in `index.html` must have the same value.
+- Every text needs a contrast of 4.5 to 1 against what is really behind it, including the 3D scene. `.veil` helps where bars pass behind text.
+- The name in the opening stays on one line at every width, and section headings stay smaller than it.
 - Chart colours are `c1` to `c4` in `src/index.css`, checked for colour-blind readers. Keep a table behind each chart.
 - Keep `three` at 0.182. Later versions log a warning through React Three Fiber.
 

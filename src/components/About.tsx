@@ -11,7 +11,7 @@ function Portrait() {
   return (
     <Tilt max={11} className="mx-auto w-full max-w-[25rem]">
       <figure className="relative aspect-[4/5]">
-        <div aria-hidden="true" className="absolute inset-x-0 -top-4 bottom-10 rounded-[2.2rem] border border-[rgb(255_190_130/0.35)] md:-inset-x-6 md:-top-6" style={z(-70)} />
+        <div aria-hidden="true" className="absolute inset-x-0 -top-4 bottom-10 rounded-[2.2rem] border border-ember/40 md:-inset-x-6 md:-top-6" style={z(-70)} />
         <div aria-hidden="true" className="absolute inset-x-6 -bottom-8 h-16 rounded-full bg-ember/20 blur-2xl" style={z(-60)} />
         <div className="frame sheen absolute inset-0 rounded-[1.9rem] p-[1px]">
           <div className="relative h-full overflow-hidden rounded-[1.85rem] bg-panel">
@@ -40,14 +40,14 @@ export function About() {
     <section id="about" data-scene="1" className="flex min-h-svh items-center py-28 md:py-40">
       <div className="wrap grid items-center gap-16 lg:grid-cols-[5fr_6fr] lg:gap-24">
         <Portrait />
-        <div className="veil">
+        <div>
           <Heading lines={['I trust results', 'I can check']} />
           <div className="mt-8 max-w-[38rem] space-y-5 text-[1.125rem] md:mt-10">
             {profile.about.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
-          <dl className="mt-10 grid max-w-[38rem] gap-x-8 gap-y-5 sm:grid-cols-2">
+          <dl className="veil mt-10 grid max-w-[38rem] gap-x-8 gap-y-5 sm:grid-cols-2">
             {profile.facts.map(([term, text]) => (
               <div key={term} className="border-t border-line pt-3">
                 <dt className="text-[0.94rem] text-muted">{term}</dt>

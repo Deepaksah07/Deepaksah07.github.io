@@ -81,7 +81,7 @@ export function Work() {
               aria-pressed={area === a}
               onClick={() => setArea(a)}
               className={`shrink-0 rounded-full border px-4 py-2 whitespace-nowrap transition-colors duration-300 ${
-                area === a ? 'border-ink bg-ink text-night' : 'border-line bg-night/50 text-body hover:border-body/60 hover:text-ink'
+                area === a ? 'border-ink bg-ink text-night' : 'border-line bg-night/70 text-body hover:border-body/60 hover:text-ink'
               }`}
             >
               {a} <span className={`${area === a ? 'text-night/70' : 'text-muted'}`}>{count(a)}</span>

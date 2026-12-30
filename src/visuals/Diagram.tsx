@@ -71,14 +71,14 @@ export function DiagramSvg({ id, active = null, onActive, onPick, className, wid
     <svg viewBox={`${-pad} ${-pad} ${size[0] + pad * 2} ${size[1] + pad * 2}`} width={width} className={className} role="img" aria-label={`Diagram: ${name}`}>
       <defs>
         <marker id={`tip-${id}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0L10 5L0 10z" fill="#9db2d0" />
+          <path d="M0 0L10 5L0 10z" fill="#b3c3da" />
         </marker>
       </defs>
       {nodes.map(([x, y, w, h, kind, label], i) =>
         kind === 'participant' ? (
           <g key={i}>
-            <rect x={x} y={y} width={w} height={h} rx={10} fill="rgb(160 190 230 / .035)" stroke="rgb(160 190 230 / .2)" />
-            <path d={`M${x + 34} ${y}V${y + h}`} stroke="rgb(160 190 230 / .2)" />
+            <rect x={x} y={y} width={w} height={h} rx={10} fill="rgb(196 214 240 / .04)" stroke="rgb(196 214 240 / .24)" />
+            <path d={`M${x + 34} ${y}V${y + h}`} stroke="rgb(196 214 240 / .24)" />
             <text transform={`translate(${x + 23} ${y + h / 2}) rotate(-90)`} textAnchor="middle" className="fill-body text-[15px]">{label}</text>
           </g>
         ) : null,
@@ -89,7 +89,7 @@ export function DiagramSvg({ id, active = null, onActive, onPick, className, wid
         const d = points.map(([x, y], k) => `${k ? 'L' : 'M'}${x} ${y}`).join('')
         return (
           <g key={i} style={{ transition: 'opacity .25s' }} opacity={active === null || on ? 1 : 0.12}>
-            <path d={d} fill="none" stroke={on ? '#ffb876' : '#7f93b1'} strokeWidth={on ? 2.6 : 1.5} strokeLinejoin="round" strokeDasharray={dashed.has(edge[2]) ? '6 5' : undefined} markerEnd={plain.has(edge[2]) ? undefined : `url(#tip-${id})`} />
+            <path d={d} fill="none" stroke={on ? 'var(--color-ember)' : '#9aabc4'} strokeWidth={on ? 2.6 : 1.5} strokeLinejoin="round" strokeDasharray={dashed.has(edge[2]) ? '6 5' : undefined} markerEnd={plain.has(edge[2]) ? undefined : `url(#tip-${id})`} />
             {on && <path d={d} fill="none" stroke="#fff3e2" strokeWidth={3.4} strokeLinecap="round" strokeDasharray="1 34" className="flow" />}
           </g>
         )
@@ -104,17 +104,17 @@ export function DiagramSvg({ id, active = null, onActive, onPick, className, wid
         }
         const shape = isEvent(kind) ? (
           <>
-            <circle cx={x + w / 2} cy={y + h / 2} r={w / 2} fill="#0c1320" stroke={color} strokeWidth={kind === 'endEvent' ? 5 : 2.4} />
+            <circle cx={x + w / 2} cy={y + h / 2} r={w / 2} fill="var(--color-panel)" stroke={color} strokeWidth={kind === 'endEvent' ? 5 : 2.4} />
             {kind === 'intermediateCatchEvent' && <circle cx={x + w / 2} cy={y + h / 2} r={w / 2 - 5} fill="none" stroke={color} strokeWidth={1.6} />}
           </>
         ) : kind === 'exclusiveGateway' ? (
           <>
-            <path d={`M${x + w / 2} ${y}L${x + w} ${y + h / 2}L${x + w / 2} ${y + h}L${x} ${y + h / 2}Z`} fill="#0c1320" stroke={color} strokeWidth={2.4} strokeLinejoin="round" />
+            <path d={`M${x + w / 2} ${y}L${x + w} ${y + h / 2}L${x + w / 2} ${y + h}L${x} ${y + h / 2}Z`} fill="var(--color-panel)" stroke={color} strokeWidth={2.4} strokeLinejoin="round" />
             <path d={`M${x + w / 2 - 7} ${y + h / 2 - 7}l14 14m0-14l-14 14`} stroke={color} strokeWidth={3} strokeLinecap="round" />
           </>
         ) : (
           <>
-            <rect x={x} y={y} width={w} height={h} rx={kind === 'BusinessObject' || kind === 'Requirement' ? 4 : 12} fill="#101a2b" stroke={color} strokeWidth={1.6} />
+            <rect x={x} y={y} width={w} height={h} rx={kind === 'BusinessObject' || kind === 'Requirement' ? 4 : 12} fill="var(--color-panel)" stroke={color} strokeWidth={1.6} />
             <rect x={x} y={y} width={w} height={h} rx={kind === 'BusinessObject' || kind === 'Requirement' ? 4 : 12} fill={color} opacity={i === active ? 0.42 : 0.15} />
           </>
         )
@@ -126,7 +126,7 @@ export function DiagramSvg({ id, active = null, onActive, onPick, className, wid
             {shape}
             <foreignObject x={outside ? x + w / 2 - 74 : x} y={above ? y - 65 : outside ? y + h + 3 : y} width={outside ? 148 : w} height={outside ? 62 : h}>
               <div
-                className={`flex h-full justify-center px-2 text-center leading-[1.18] text-ink ${above ? 'items-end' : outside ? 'items-start' : 'items-center'}`}
+                className={`flex h-full justify-center px-2 text-center leading-[1.18] text-ink ${above ? 'clear-line items-end' : outside ? 'clear-line items-start' : 'items-center'}`}
                 style={{ fontSize: outside ? 11.5 : fit(label, w, h) }}
               >
                 {label}

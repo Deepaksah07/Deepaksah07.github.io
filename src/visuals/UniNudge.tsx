@@ -41,7 +41,7 @@ export default function UniNudge() {
           <Slider label="Income for the term" value={income} text={kc(income)} min={20000} max={160000} step={5000} onChange={setIncome} />
           <Slider label="Weeks in the term" value={weeks} text={String(weeks)} min={8} max={20} step={1} onChange={setWeeks} />
           <Slider label="You spend each week" value={spend} text={kc(spend)} min={1000} max={16000} step={250} onChange={setSpend} />
-          <div className="rounded-2xl bg-[rgb(47_165_135/0.16)] px-5 py-4">
+          <div className="rounded-2xl bg-c3/20 px-5 py-4">
             <div>Safe weekly spend</div>
             <div className="text-3xl font-semibold text-ink">{kc(safe)}</div>
           </div>
@@ -52,15 +52,15 @@ export default function UniNudge() {
           </p>
           <svg width={width} height={h} role="img" aria-label="Money left over the weeks of the term" className="block">
             {Array.from({ length: weeks + 1 }, (_, w) => (
-              <line key={w} x1={x(w)} x2={x(w)} y1={pad.t} y2={h - pad.b} stroke="rgb(160 190 230 / .1)" />
+              <line key={w} x1={x(w)} x2={x(w)} y1={pad.t} y2={h - pad.b} stroke="rgb(196 214 240 / .12)" />
             ))}
-            <line x1={x(0)} x2={x(weeks)} y1={h - pad.b} y2={h - pad.b} stroke="rgb(160 190 230 / .35)" />
+            <line x1={x(0)} x2={x(weeks)} y1={h - pad.b} y2={h - pad.b} stroke="rgb(196 214 240 / .4)" />
             <path d={`M${x(0)} ${y(income)}L${x(weeks)} ${y(0)}`} stroke="var(--color-body)" strokeWidth={1.5} strokeDasharray="6 4" />
             <path
               d={`M${x(0)} ${y(income)}L${x(Math.min(lasts, weeks))} ${y(end)}`}
               stroke={short ? 'var(--color-c2)' : 'var(--color-c3)'} strokeWidth={3} strokeLinecap="round"
             />
-            <circle cx={x(Math.min(lasts, weeks))} cy={y(end)} r={6} fill={short ? 'var(--color-c2)' : 'var(--color-c3)'} stroke="#0c1320" strokeWidth={2} />
+            <circle cx={x(Math.min(lasts, weeks))} cy={y(end)} r={6} fill={short ? 'var(--color-c2)' : 'var(--color-c3)'} stroke="var(--color-panel)" strokeWidth={2} />
             <text x={x(0)} y={h - 8} className="fill-muted text-[13px]">Start</text>
             <text x={x(weeks)} y={h - 8} textAnchor="end" className="fill-muted text-[13px]">End of term</text>
           </svg>

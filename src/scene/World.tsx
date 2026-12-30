@@ -20,10 +20,10 @@ const approach = (rate: number, dt: number) => 1 - Math.exp(-rate * dt)
 
 function createWorld() {
   const shared = {
-    uCool: { value: new Color('#3f7fe0') },
+    uCool: { value: new Color('#5088de') },
     uIce: { value: new Color('#a4c8f5') },
-    uWarm: { value: new Color('#ffa858') },
-    uFog: { value: new Color('#060a12') },
+    uWarm: { value: new Color('#ffb676') },
+    uFog: { value: new Color('#2a3442') },
     uHeat: { value: 0 },
     uTime: { value: 0 },
     uHover: { value: -1 },
@@ -135,7 +135,7 @@ export function World({ still, onReady, onSlow }: { still: boolean; onReady: () 
     shared.uTime.value += still ? 0 : dt
     shared.uHeat.value = r.p / LAST
     // On a phone the text sits on top of the scene, so the middle sections get less light.
-    const dim = portrait ? 1 - 0.5 * Math.min(1, r.p, LAST - r.p) : 1
+    const dim = portrait ? 1 - 0.66 * Math.min(1, r.p, LAST - r.p) : 1
     shared.uLight.value = dim * mood('light') * (0.25 + 0.75 * ease(Math.min(1, r.intro * 1.6)))
     shared.uFade.value = mood('floor')
     shared.uWave.value = mood('wave')

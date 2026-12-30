@@ -51,7 +51,7 @@ export function Header() {
       </a>
       <div
         className={`wrap mt-3 flex items-center justify-between gap-6 rounded-full border py-2 pr-2 pl-5 transition-[background-color,border-color] duration-500 md:mt-4 ${
-          solid ? 'border-line bg-[rgb(9_14_25/0.72)] backdrop-blur-xl' : 'border-transparent'
+          solid ? 'border-line bg-panel/90 backdrop-blur-xl' : 'border-transparent'
         }`}
       >
         <a href="#top" className="wide text-[0.95rem] whitespace-nowrap text-ink" style={{ '--wdth': 112, '--wght': 640 } as React.CSSProperties}>
@@ -70,7 +70,7 @@ export function Header() {
                     {active === id && (
                       <motion.span
                         layoutId="here"
-                        className="absolute inset-0 -z-10 rounded-full bg-[rgb(160_190_230/0.14)]"
+                        className="absolute inset-0 -z-10 rounded-full bg-[rgb(206_221_244/0.16)]"
                         transition={{ type: 'spring', stiffness: 380, damping: 34 }}
                       />
                     )}
@@ -95,7 +95,7 @@ export function Header() {
         ref={menu}
         aria-label="Menu"
         onClose={() => lockScroll(false)}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-[rgb(6_10_18/0.94)] text-body backdrop-blur-2xl"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-night/95 text-body backdrop-blur-2xl"
       >
         <div className="wrap flex h-full flex-col overflow-y-auto py-5">
           <div className="flex justify-end">

@@ -84,7 +84,7 @@ export function Experience() {
         <Heading lines={['Work and study,', 'kept apart']} />
         <div className="mt-12 md:mt-16"><Lanes /></div>
 
-        <article className="mt-16 max-w-[44rem] md:mt-24">
+        <article className="veil mt-16 max-w-[44rem] md:mt-24">
           <p className="text-accent">Employment</p>
           <h3 className="wide mt-2 text-[clamp(1.7rem,3.4vw,2.7rem)] leading-tight" style={{ '--wdth': 114, '--wght': 600 } as CSSProperties}>{job.title}</h3>
           <p className="mt-2 text-[1.125rem] text-ink">{job.place}</p>

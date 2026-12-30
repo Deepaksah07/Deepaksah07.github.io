@@ -5,9 +5,6 @@ import { useBrowserLayoutEffect } from '../lib/hooks'
 import { reducedMotion } from '../lib/scroll'
 import { BarTooltip } from './BarTooltip'
 
-const [first, ...rest] = profile.name.split(' ')
-const lines = [first, rest.join(' ')]
-
 export function Hero() {
   const root = useRef<HTMLElement>(null)
 
@@ -16,7 +13,7 @@ export function Hero() {
     if (reducedMotion()) return
     const context = gsap.context(() => {
       // The letters open up while the bars rise behind them.
-      gsap.fromTo('.char', { '--wdth': 75, '--wght': 200 }, { '--wdth': 122, '--wght': 620, duration: 2.1, ease: 'expo.inOut', stagger: { each: 0.05, from: 'start' } })
+      gsap.fromTo('.char', { '--wdth': 75, '--wght': 200 }, { '--wdth': 114, '--wght': 600, duration: 2.1, ease: 'expo.inOut', stagger: { each: 0.05, from: 'start' } })
       gsap.to('.lift', {
         yPercent: -22, opacity: 0, ease: 'none',
         scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom 35%', scrub: true },
@@ -30,15 +27,13 @@ export function Hero() {
       <BarTooltip />
       <div className="wrap lift flex flex-1 flex-col justify-start pt-28 md:pt-36 md:landscape:justify-center md:landscape:pt-20">
         <h1 aria-label={profile.name} className="name text-ink">
-          {lines.map((line) => (
-            <span key={line} aria-hidden="true" className="line">
-              {[...line].map((c, i) => (
-                <span key={i} className="char">{c === ' ' ? '\u00a0' : c}</span>
-              ))}
-            </span>
-          ))}
+          <span aria-hidden="true" className="line">
+            {[...profile.name].map((c, i) => (
+              <span key={i} className="char">{c === ' ' ? '\u00a0' : c}</span>
+            ))}
+          </span>
         </h1>
-        <p className="lead mt-5 max-w-[31rem] md:mt-7">{profile.lead}</p>
+        <p className="lead mt-4 max-w-[31rem] md:mt-6">{profile.lead}</p>
         <div className="mt-7 flex flex-wrap gap-3 md:mt-9">
           <a href="#work" className="btn btn-solid">See my work</a>
           <a href={profile.cv} download className="btn btn-line">Download CV</a>

@@ -31,7 +31,7 @@ export default function Thesis() {
                   layout
                   transition={{ type: 'spring', stiffness: 260, damping: 26, delay: b * 0.04 }}
                   className="grid aspect-[4/3] place-items-center rounded-lg text-[0.94rem] font-medium text-ink"
-                  style={{ background: `color-mix(in srgb, ${conditions[c].color} 62%, #0c1320)`, opacity: focus === null || focus === c ? 1 : 0.18 }}
+                  style={{ background: `color-mix(in srgb, ${conditions[c].color} 52%, var(--color-panel))`, opacity: focus === null || focus === c ? 1 : 0.18 }}
                 >
                   {conditions[c].id}
                 </motion.div>

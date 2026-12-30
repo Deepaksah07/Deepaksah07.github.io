@@ -22,7 +22,7 @@ export function BarList({ rows, max, unit = '%', digits = 1, mark }: { rows: Bar
                 className="h-4 rounded-r-[4px] transition-[width,filter] duration-1000 ease-swift group-hover:brightness-125"
                 style={{ width: `calc((100% - 4.4rem) * ${seen ? r.value / max : 0})`, background: tones[r.tone ?? 'main'], transitionDelay: `${seen ? i * 60 : 0}ms` }}
               />
-              <span className="relative font-medium text-ink">{number(r.value, digits)}{unit}</span>
+              <span className={`relative font-medium text-ink ${mark ? '-mx-1 rounded-sm bg-panel/90 px-1' : ''}`}>{number(r.value, digits)}{unit}</span>
             </span>
           </li>
         ))}

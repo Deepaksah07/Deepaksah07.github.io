@@ -24,7 +24,7 @@ export default function ForecastIQ() {
       title="Two real runs of the app"
       action={<Segmented label="Dataset" value={key} onChange={setKey} options={[['air', 'Airline passengers'], ['stocks', 'S&P 500']]} />}
     >
-      <Key items={[{ name: 'History', color: 'var(--color-c1)', line: true }, { name: 'Blended forecast', color: 'var(--color-c2)', line: true }, { name: 'Likely range', color: 'rgb(217 130 43 / .35)' }]} />
+      <Key items={[{ name: 'History', color: 'var(--color-c1)', line: true }, { name: 'Blended forecast', color: 'var(--color-c2)', line: true }, { name: 'Likely range', color: 'rgb(219 136 51 / .4)' }]} />
       <div className="mt-3">
         <TimeChart
           key={key}

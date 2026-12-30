@@ -155,7 +155,7 @@ export function CaseStudy() {
   const neighbour = (by: number) => projects[(at + by + projects.length) % projects.length]
 
   return (
-    <dialog ref={dialog} aria-labelledby="case-title" onClose={closed} className="sheet m-0 mt-auto h-[calc(100dvh-1rem)] max-h-none w-screen max-w-none rounded-t-[2rem] border-t border-line bg-[#080d17] text-body md:h-[calc(100dvh-2.5rem)]">
+    <dialog ref={dialog} aria-labelledby="case-title" onClose={closed} className="sheet m-0 mt-auto h-[calc(100dvh-1rem)] max-h-none w-screen max-w-none rounded-t-[2rem] border-t border-line bg-night text-body md:h-[calc(100dvh-2.5rem)]">
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3 sm:px-10">
           <div className="flex gap-2">

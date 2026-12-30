@@ -126,8 +126,8 @@ export const views: ((t: number, portrait: boolean) => View)[] = [
 export const moods = [
   { light: 1, floor: 1, wave: 0 },
   { light: 0.36, floor: 0.5, wave: 0 },
-  { light: 0.09, floor: 0.5, wave: 1 },
+  { light: 0.055, floor: 0.5, wave: 1 },
   { light: 0.6, floor: 1, wave: 0 },
-  { light: 0.72, floor: 0, wave: 0 },
+  { light: 0.42, floor: 0, wave: 0 },
   { light: 1, floor: 0, wave: 0 },
 ]

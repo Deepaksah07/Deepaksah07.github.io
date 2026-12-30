@@ -59,7 +59,7 @@ function MessageForm() {
   }
 
   const input =
-    'mt-1.5 block w-full rounded-xl border border-[rgb(170_200_240/0.26)] bg-night/60 px-4 py-3 text-ink transition-colors hover:border-body/50 focus:border-ember'
+    'mt-1.5 block w-full rounded-xl border border-[rgb(206_221_244/0.3)] bg-night/60 px-4 py-3 text-ink transition-colors hover:border-body/50 focus:border-ember'
   return (
     <form onSubmit={send} className="glass rounded-[1.75rem] p-6 sm:p-9">
       <div className="grid gap-5 sm:grid-cols-2">
@@ -128,7 +128,7 @@ export function Contact() {
         </div>
       </div>
       <div className="wrap grid gap-12 pb-28 lg:grid-cols-[1fr_38rem] lg:items-end lg:gap-20">
-        <dl className="space-y-5 text-[1.125rem]">
+        <dl className="veil space-y-5 text-[1.125rem]">
           {ways.map(([term, text, href]) => (
             <div key={term} className="border-t border-line pt-4">
               <dt className="text-[0.94rem] text-body">{term}</dt>
